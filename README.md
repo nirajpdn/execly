@@ -1,5 +1,9 @@
 # Execly — JS / TS Compiler
 
+**Live preview:** [execly-online.vercel.app](https://execly-online.vercel.app/)
+
+[![Execly Demo](https://execly-online.vercel.app/execly-demo.png)](https://execly-online.vercel.app/)
+
 An in-browser JavaScript and TypeScript compiler/playground built with React + Vite. No server required — all compilation and execution happens in your browser tab.
 
 ## Features
