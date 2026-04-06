@@ -1,3 +1,4 @@
+import { Circle } from './Icons';
 import type { Lang, CursorPos, Problem } from '../types';
 
 interface StatusBarProps {
@@ -11,14 +12,9 @@ export default function StatusBar({ lang, cursor, problems }: StatusBarProps) {
   const warnCount = problems.filter((p) => p.sev === 'warn').length;
 
   let statusClass = 'si s-ok';
-  let statusText = '● Ready';
-  if (errCount > 0) {
-    statusClass = 'si s-err';
-    statusText = `● ${errCount} error${errCount > 1 ? 's' : ''}`;
-  } else if (warnCount > 0) {
-    statusClass = 'si s-warn';
-    statusText = `● ${warnCount} warning${warnCount > 1 ? 's' : ''}`;
-  }
+  let statusLabel = `${errCount > 0 ? `${errCount} error${errCount > 1 ? 's' : ''}` : warnCount > 0 ? `${warnCount} warning${warnCount > 1 ? 's' : ''}` : 'Ready'}`;
+  if (errCount > 0) statusClass = 'si s-err';
+  else if (warnCount > 0) statusClass = 'si s-warn';
 
   return (
     <div id="statusbar">
@@ -35,7 +31,8 @@ export default function StatusBar({ lang, cursor, problems }: StatusBarProps) {
       )}
       <div id="sb-r">
         <span className={statusClass} id="sb-st">
-          {statusText}
+          <Circle />
+          {statusLabel}
         </span>
       </div>
     </div>

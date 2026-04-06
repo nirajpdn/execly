@@ -158,6 +158,9 @@ body {
   background: rgba(0, 0, 0, 0.25);
   padding: 2px 5px;
   border-radius: 3px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
 }
 
 #clear-btn {
@@ -170,6 +173,9 @@ body {
   font-family: var(--ui);
   font-size: 12px;
   transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 5px;
 }
 #clear-btn:hover {
   background: var(--bg3);
@@ -325,6 +331,12 @@ body {
   gap: 16px;
 }
 
+#sb-st {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
 /* ── resizer ── */
 #resizer {
   width: 4px;
@@ -451,10 +463,10 @@ body {
 }
 .cl-icon {
   flex-shrink: 0;
-  font-size: 11px;
-  opacity: 0.4;
-  padding-top: 2px;
+  opacity: 0.45;
+  padding-top: 3px;
   user-select: none;
+  display: flex;
 }
 .cl-text {
   flex: 1;
@@ -495,8 +507,8 @@ body {
   flex: 1;
 }
 .empty-icon {
-  font-size: 38px;
-  opacity: 0.12;
+  opacity: 0.18;
+  display: flex;
 }
 .empty-msg {
   font-size: 13px;
@@ -504,6 +516,9 @@ body {
 .empty-sub {
   font-size: 11px;
   opacity: 0.6;
+  display: flex;
+  align-items: center;
+  gap: 3px;
 }
 
 /* problem items */
@@ -546,6 +561,10 @@ body {
   color: var(--text3);
   font-family: var(--ui);
   font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
 }
 
 /* stdin */
@@ -584,14 +603,8 @@ body {
 
 /* spinner */
 .spin {
-  display: inline-block;
-  width: 11px;
-  height: 11px;
-  border: 2px solid rgba(0, 0, 0, 0.2);
-  border-top-color: currentColor;
-  border-radius: 50%;
-  animation: sp 0.5s linear infinite;
-  vertical-align: middle;
+  animation: sp 0.65s linear infinite;
+  flex-shrink: 0;
 }
 @keyframes sp {
   to {

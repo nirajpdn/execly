@@ -1,3 +1,4 @@
+import { Play, X, Loader, Command, CornerDownLeft } from './Icons';
 import type { Lang } from '../types';
 
 interface TopBarProps {
@@ -36,20 +37,24 @@ export default function TopBar({ lang, running, onLangChange, onRun, onClear }: 
       </div>
 
       <button id="clear-btn" onClick={onClear}>
-        ✕ Clear
+        <X size={12} />
+        Clear
       </button>
 
       <button id="run-btn" className={'m-' + lang} onClick={onRun} disabled={running}>
         {running ? (
           <>
-            <span className="spin" style={{ borderTopColor: lang === 'js' ? '#000' : '#fff' }} />
+            <Loader size={13} className="spin" />
             <span>Running…</span>
           </>
         ) : (
           <>
-            <span>▶</span>
+            <Play size={12} />
             <span>Run</span>
-            <span className="kbd">⌘↵</span>
+            <span className="kbd">
+              <Command size={9} />
+              <CornerDownLeft size={9} />
+            </span>
           </>
         )}
       </button>

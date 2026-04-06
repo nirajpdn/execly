@@ -1,20 +1,44 @@
+import {
+  Zap,
+  ChevronRight,
+  Info,
+  AlertTriangle,
+  XCircle,
+  Terminal,
+  CheckCircle,
+  Command,
+  CornerDownLeft,
+} from './Icons';
 import { esc } from '../utils/format';
 import type { ConsoleLine, Problem } from '../types';
 
 function EmptyState() {
   return (
     <div className="empty">
-      <div className="empty-icon">⚡</div>
+      <div className="empty-icon">
+        <Zap size={32} />
+      </div>
       <div className="empty-msg">Ready to run</div>
-      <div className="empty-sub">⌘ Enter &nbsp;/&nbsp; Ctrl Enter</div>
+      <div className="empty-sub">
+        <Command size={11} />
+        <CornerDownLeft size={11} />
+        &nbsp;/&nbsp; Ctrl <CornerDownLeft size={11} />
+      </div>
     </div>
   );
 }
 
+const CONSOLE_ICON: Record<string, React.ReactNode> = {
+  log: <ChevronRight size={12} />,
+  info: <Info size={12} />,
+  warn: <AlertTriangle size={12} />,
+  error: <XCircle size={12} />,
+  sys: <Terminal size={12} />,
+};
+
 function ConsoleLineItem({ line }: { line: ConsoleLine }) {
   if (line.type === 'divider') return <div className="cl-div" />;
-  const icon =
-    ({ log: '›', info: 'ℹ', warn: '⚠', error: '✖', sys: '·' } as const)[line.type] ?? '›';
+  const icon = CONSOLE_ICON[line.type] ?? <ChevronRight size={12} />;
   return (
     <div className={`cl t-${line.type}`}>
       <span className="cl-icon">{icon}</span>
@@ -26,7 +50,9 @@ function ConsoleLineItem({ line }: { line: ConsoleLine }) {
 function ProblemItem({ prob }: { prob: Problem }) {
   return (
     <div className={`prob ${prob.sev === 'error' ? 'pe' : 'pw'}`}>
-      <span style={{ marginTop: 1 }}>{prob.sev === 'error' ? '⊗' : '⚠'}</span>
+      <span style={{ marginTop: 1 }}>
+        {prob.sev === 'error' ? <XCircle size={14} /> : <AlertTriangle size={14} />}
+      </span>
       <div>
         <div className="prob-msg">{prob.msg}</div>
         <div className="prob-loc">
@@ -97,7 +123,9 @@ export default function OutputPanel({
 
       <div id="panel-problems" className={'out-panel' + (activeTab === 'problems' ? ' show' : '')}>
         {problems.length === 0 ? (
-          <div id="no-probs">No problems detected ✅</div>
+          <div id="no-probs">
+            <CheckCircle size={13} /> No problems detected
+          </div>
         ) : (
           problems.map((p, i) => <ProblemItem key={i} prob={p} />)
         )}
