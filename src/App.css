@@ -127,7 +127,7 @@ body {
 }
 .pill-btn:hover {
   color: var(--text);
-  background: var(--bg4);
+  background: var(--bg2);
 }
 .pill-js {
   background: var(--js) !important;
@@ -395,11 +395,6 @@ body {
   background: var(--editor-bg) !important;
 }
 
-#cm-wrapper .cm-content,
-#cm-wrapper .cm-line {
-  background: var(--editor-bg) !important;
-}
-
 #cm-wrapper .cm-gutters {
   background: var(--editor-bg) !important;
   border-right: 1px solid var(--border) !important;
@@ -424,6 +419,11 @@ body {
 
 #cm-wrapper .cm-cursor {
   border-left-width: 2px !important;
+}
+
+[data-theme='light'] #cm-wrapper .cm-selectionBackground,
+[data-theme='light'] #cm-wrapper .cm-content ::selection {
+  background: #dddddd !important;
 }
 
 /* ── status bar ── */
