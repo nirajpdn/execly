@@ -6,22 +6,26 @@ An in-browser JavaScript and TypeScript compiler/playground built with React + V
 
 - **JavaScript** execution via Babel transpilation + sandboxed `new Function`
 - **TypeScript** compilation via the official `tsc` API (`ts.transpileModule`) and full type diagnostics (`ts.createProgram`)
-- **CodeMirror 6** editor with One Dark theme, syntax highlighting, bracket matching, and inline lint markers
+- **CodeMirror 6** editor with syntax highlighting, bracket matching, inline lint markers, and custom SVG fold-gutter chevrons
+- **Light / Dark theme** toggle — dark (One Dark) and light (Solarized Light) palettes, wired to CodeMirror via a dynamic compartment
+- **Layout toggle** — switch between left/right and top/bottom split-pane arrangements
 - **Problems panel** showing TS type errors / JS style warnings with line/col info
 - **JS Out panel** showing the compiled output of your TS or Babel-transpiled JS
 - Resizable editor / output split pane
 - Status bar with cursor position and live error/warning count
 - `stdin` input area (available to code at runtime as needed)
+- SVG icon components for all UI controls (no emoji or unicode glyphs)
 
 ## Tech Stack
 
 | Layer            | Package                                              |
 | ---------------- | ---------------------------------------------------- |
-| UI framework     | React 18 + Vite 5                                    |
-| Editor           | CodeMirror 6 (`codemirror`, `@codemirror/*`)         |
+| UI framework     | React + Vite                                         |
+| Editor           | CodeMirror (`codemirror`, `@codemirror/*`)           |
 | TS compilation   | `typescript` (official npm package, runs in-browser) |
 | JS transpilation | `@babel/standalone`                                  |
-| Theme            | `@codemirror/theme-one-dark`                         |
+| Dark theme       | `@codemirror/theme-one-dark`                         |
+| Light theme      | Solarized Light (custom CodeMirror theme)            |
 | Linting          | `@codemirror/lint`                                   |
 
 ## Getting Started
@@ -44,19 +48,20 @@ Then open [http://localhost:5173](http://localhost:5173).
 ```
 src/
   components/
-    TopBar.jsx        # Language switcher, Run & Clear buttons
-    Editor.jsx        # CodeMirror 6 editor (forwardRef)
-    OutputPanel.jsx   # Output / Problems / JS Out tabs + stdin
-    StatusBar.jsx     # Bottom bar — lang, cursor, error count
-    Resizer.jsx       # Drag-to-resize handle between panes
+    TopBar.tsx        # Language switcher, layout toggle, theme toggle, Run button
+    Editor.tsx        # CodeMirror editor (forwardRef), theme compartment
+    OutputPanel.tsx   # Output / Problems / JS Out tabs + stdin + Clear button
+    StatusBar.tsx     # Bottom bar — lang, cursor, error count
+    Resizer.tsx       # Drag-to-resize handle between panes
+    Icons.tsx         # SVG icon components (Play, Moon, Sun, LayoutLR, LayoutTB, …)
   utils/
-    templates.js      # Default JS and TS starter snippets
-    linter.js         # getJSLint, getTSDiagnostics, getCM6Diagnostics
-    runner.js         # compileTS (tsc), transpileJS (Babel), execute (sandbox)
-    format.js         # esc(), fmtArgs() helpers
-  App.jsx             # Root component — all state lives here
-  App.css             # All styles (dark theme, layout, CM6 overrides)
-  main.jsx            # ReactDOM entry point
+    templates.ts      # Default JS and TS starter snippets
+    linter.ts         # getJSLint, getTSDiagnostics, getCM6Diagnostics
+    runner.ts         # compileTS (tsc), transpileJS (Babel), execute (sandbox)
+    format.ts         # esc(), fmtArgs() helpers
+  App.tsx             # Root component — all state lives here
+  App.css             # All styles (dark/light themes, layout, CM6 overrides)
+  main.tsx            # ReactDOM entry point
 index.html
 vite.config.js
 ```
