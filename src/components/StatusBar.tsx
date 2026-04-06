@@ -7,17 +7,17 @@ interface StatusBarProps {
 }
 
 export default function StatusBar({ lang, cursor, problems }: StatusBarProps) {
-  const errCount  = problems.filter(p => p.sev === 'error').length;
-  const warnCount = problems.filter(p => p.sev === 'warn').length;
+  const errCount = problems.filter((p) => p.sev === 'error').length;
+  const warnCount = problems.filter((p) => p.sev === 'warn').length;
 
   let statusClass = 'si s-ok';
-  let statusText  = '● Ready';
+  let statusText = '● Ready';
   if (errCount > 0) {
     statusClass = 'si s-err';
-    statusText  = `● ${errCount} error${errCount > 1 ? 's' : ''}`;
+    statusText = `● ${errCount} error${errCount > 1 ? 's' : ''}`;
   } else if (warnCount > 0) {
     statusClass = 'si s-warn';
-    statusText  = `● ${warnCount} warning${warnCount > 1 ? 's' : ''}`;
+    statusText = `● ${warnCount} warning${warnCount > 1 ? 's' : ''}`;
   }
 
   return (

@@ -13,7 +13,8 @@ function EmptyState() {
 
 function ConsoleLineItem({ line }: { line: ConsoleLine }) {
   if (line.type === 'divider') return <div className="cl-div" />;
-  const icon = ({ log: '›', info: 'ℹ', warn: '⚠', error: '✖', sys: '·' } as const)[line.type] ?? '›';
+  const icon =
+    ({ log: '›', info: 'ℹ', warn: '⚠', error: '✖', sys: '·' } as const)[line.type] ?? '›';
   return (
     <div className={`cl t-${line.type}`}>
       <span className="cl-icon">{icon}</span>
@@ -50,9 +51,9 @@ interface OutputPanelProps {
 }
 
 const TABS: { key: TabKey; label: string; id: string }[] = [
-  { key: 'console',  label: 'Output',   id: 'ot-c' },
+  { key: 'console', label: 'Output', id: 'ot-c' },
   { key: 'problems', label: 'Problems', id: 'ot-p' },
-  { key: 'compiled', label: 'JS Out',   id: 'ot-j' },
+  { key: 'compiled', label: 'JS Out', id: 'ot-j' },
 ];
 
 export default function OutputPanel({
@@ -70,7 +71,7 @@ export default function OutputPanel({
       <div id="out-header">
         <span id="out-label">Console</span>
         <div className="otabs">
-          {TABS.map(t => (
+          {TABS.map((t) => (
             <div
               key={t.key}
               id={t.id}
@@ -87,17 +88,19 @@ export default function OutputPanel({
       </div>
 
       <div id="panel-console" className={'out-panel' + (activeTab === 'console' ? ' show' : '')}>
-        {consoleLines.length === 0
-          ? <EmptyState />
-          : consoleLines.map((line, i) => <ConsoleLineItem key={i} line={line} />)
-        }
+        {consoleLines.length === 0 ? (
+          <EmptyState />
+        ) : (
+          consoleLines.map((line, i) => <ConsoleLineItem key={i} line={line} />)
+        )}
       </div>
 
       <div id="panel-problems" className={'out-panel' + (activeTab === 'problems' ? ' show' : '')}>
-        {problems.length === 0
-          ? <div id="no-probs">No problems detected ✅</div>
-          : problems.map((p, i) => <ProblemItem key={i} prob={p} />)
-        }
+        {problems.length === 0 ? (
+          <div id="no-probs">No problems detected ✅</div>
+        ) : (
+          problems.map((p, i) => <ProblemItem key={i} prob={p} />)
+        )}
       </div>
 
       <div id="panel-compiled" className={'out-panel' + (activeTab === 'compiled' ? ' show' : '')}>
@@ -105,11 +108,13 @@ export default function OutputPanel({
       </div>
 
       <div id="stdin-row">
-        <label id="stdin-lbl" htmlFor="stdin">stdin / input</label>
+        <label id="stdin-lbl" htmlFor="stdin">
+          stdin / input
+        </label>
         <textarea
           id="stdin"
           value={stdinValue}
-          onChange={e => onStdinChange(e.target.value)}
+          onChange={(e) => onStdinChange(e.target.value)}
           placeholder="Program input (if needed)…"
         />
       </div>

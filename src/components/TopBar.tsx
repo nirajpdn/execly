@@ -39,18 +39,10 @@ export default function TopBar({ lang, running, onLangChange, onRun, onClear }: 
         ✕ Clear
       </button>
 
-      <button
-        id="run-btn"
-        className={'m-' + lang}
-        onClick={onRun}
-        disabled={running}
-      >
+      <button id="run-btn" className={'m-' + lang} onClick={onRun} disabled={running}>
         {running ? (
           <>
-            <span
-              className="spin"
-              style={{ borderTopColor: lang === 'js' ? '#000' : '#fff' }}
-            />
+            <span className="spin" style={{ borderTopColor: lang === 'js' ? '#000' : '#fff' }} />
             <span>Running…</span>
           </>
         ) : (

@@ -15,14 +15,14 @@ An in-browser JavaScript and TypeScript compiler/playground built with React + V
 
 ## Tech Stack
 
-| Layer | Package |
-|---|---|
-| UI framework | React 18 + Vite 5 |
-| Editor | CodeMirror 6 (`codemirror`, `@codemirror/*`) |
-| TS compilation | `typescript` (official npm package, runs in-browser) |
-| JS transpilation | `@babel/standalone` |
-| Theme | `@codemirror/theme-one-dark` |
-| Linting | `@codemirror/lint` |
+| Layer            | Package                                              |
+| ---------------- | ---------------------------------------------------- |
+| UI framework     | React 18 + Vite 5                                    |
+| Editor           | CodeMirror 6 (`codemirror`, `@codemirror/*`)         |
+| TS compilation   | `typescript` (official npm package, runs in-browser) |
+| JS transpilation | `@babel/standalone`                                  |
+| Theme            | `@codemirror/theme-one-dark`                         |
+| Linting          | `@codemirror/lint`                                   |
 
 ## Getting Started
 
@@ -63,10 +63,10 @@ vite.config.js
 
 ## Keyboard Shortcuts
 
-| Shortcut | Action |
-|---|---|
-| `⌘ / Ctrl + Enter` | Run code |
-| `⌘ / Ctrl + K` | Clear console |
-| `⌘ / Ctrl + /` | Toggle comment (via CM6 default keymap) |
-| `Tab` | Indent |
-| `Shift + Tab` | Unindent |
+| Shortcut           | Action                                  |
+| ------------------ | --------------------------------------- |
+| `⌘ / Ctrl + Enter` | Run code                                |
+| `⌘ / Ctrl + K`     | Clear console                           |
+| `⌘ / Ctrl + /`     | Toggle comment (via CM6 default keymap) |
+| `Tab`              | Indent                                  |
+| `Shift + Tab`      | Unindent                                |

@@ -20,11 +20,29 @@ export function getJSLint(code: string): Problem[] {
     if (/^\s*(\/\/|\/\*)/.test(line.trim())) return;
     const ln = i + 1;
     if (/\bvar\b/.test(line))
-      out.push({ sev: 'warn', msg: "Prefer 'const' or 'let' over 'var'", line: ln, col: line.indexOf('var') + 1, code: 'JS001' });
+      out.push({
+        sev: 'warn',
+        msg: "Prefer 'const' or 'let' over 'var'",
+        line: ln,
+        col: line.indexOf('var') + 1,
+        code: 'JS001',
+      });
     if (/[^=!<>]==[^=]/.test(line))
-      out.push({ sev: 'warn', msg: "Use '===' instead of '=='", line: ln, col: line.search(/==/) + 1, code: 'JS002' });
+      out.push({
+        sev: 'warn',
+        msg: "Use '===' instead of '=='",
+        line: ln,
+        col: line.search(/==/) + 1,
+        code: 'JS002',
+      });
     if (/\beval\s*\(/.test(line))
-      out.push({ sev: 'error', msg: 'eval() is dangerous', line: ln, col: line.indexOf('eval') + 1, code: 'JS003' });
+      out.push({
+        sev: 'error',
+        msg: 'eval() is dangerous',
+        line: ln,
+        col: line.indexOf('eval') + 1,
+        code: 'JS003',
+      });
   });
   return out;
 }
@@ -38,9 +56,11 @@ export function getTSDiagnostics(code: string): Problem[] {
     const custom: ts.CompilerHost = {
       ...host,
       getSourceFile: (n, t) => (n === fname ? src : host.getSourceFile(n, t)),
-      readFile: n => (n === fname ? code : host.readFile(n)),
-      fileExists: n => n === fname || host.fileExists(n),
-      writeFile: () => { /* no-op */ },
+      readFile: (n) => (n === fname ? code : host.readFile(n)),
+      fileExists: (n) => n === fname || host.fileExists(n),
+      writeFile: () => {
+        /* no-op */
+      },
     };
     const prog = ts.createProgram({
       rootNames: [fname],
@@ -52,24 +72,24 @@ export function getTSDiagnostics(code: string): Problem[] {
       },
       host: custom,
     });
-    return [
-      ...prog.getSyntacticDiagnostics(src),
-      ...prog.getSemanticDiagnostics(src),
-    ].map((d): Problem => {
-      let line = 1, col = 1;
-      if (d.start != null) {
-        const pre = code.substring(0, d.start).split('\n');
-        line = pre.length;
-        col = (pre.at(-1) ?? '').length + 1;
+    return [...prog.getSyntacticDiagnostics(src), ...prog.getSemanticDiagnostics(src)].map(
+      (d): Problem => {
+        let line = 1,
+          col = 1;
+        if (d.start != null) {
+          const pre = code.substring(0, d.start).split('\n');
+          line = pre.length;
+          col = (pre.at(-1) ?? '').length + 1;
+        }
+        return {
+          sev: d.category === ts.DiagnosticCategory.Error ? 'error' : 'warn',
+          msg: ts.flattenDiagnosticMessageText(d.messageText, '\n'),
+          line,
+          col,
+          code: 'TS' + d.code,
+        };
       }
-      return {
-        sev: d.category === ts.DiagnosticCategory.Error ? 'error' : 'warn',
-        msg: ts.flattenDiagnosticMessageText(d.messageText, '\n'),
-        line,
-        col,
-        code: 'TS' + d.code,
-      };
-    });
+    );
   } catch {
     return [];
   }

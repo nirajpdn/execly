@@ -1,13 +1,10 @@
 export function esc(s: unknown): string {
-  return String(s)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;');
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
 export function fmtArgs(args: unknown[]): string {
   return args
-    .map(a => {
+    .map((a) => {
       if (a === null) return 'null';
       if (a === undefined) return 'undefined';
       if (typeof a === 'string') return a;

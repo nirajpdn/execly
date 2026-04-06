@@ -1,9 +1,9 @@
 import { useState, useRef, useCallback, useEffect } from 'react';
-import TopBar      from './components/TopBar';
-import Editor      from './components/Editor';
+import TopBar from './components/TopBar';
+import Editor from './components/Editor';
 import OutputPanel from './components/OutputPanel';
-import StatusBar   from './components/StatusBar';
-import Resizer     from './components/Resizer';
+import StatusBar from './components/StatusBar';
+import Resizer from './components/Resizer';
 import { getJSLint, getTSDiagnostics } from './utils/linter';
 import { compileTS, transpileJS, execute } from './utils/runner';
 import './App.css';
@@ -13,15 +13,15 @@ import type { Lang, Problem, ConsoleLine, CursorPos, EditorHandle } from './type
 type TabKey = 'console' | 'problems' | 'compiled';
 
 export default function App() {
-  const [lang,         setLang]         = useState<Lang>('js');
-  const [problems,     setProblems]     = useState<Problem[]>([]);
+  const [lang, setLang] = useState<Lang>('js');
+  const [problems, setProblems] = useState<Problem[]>([]);
   const [consoleLines, setConsoleLines] = useState<ConsoleLine[]>([]);
-  const [compiledJS,   setCompiledJS]   = useState('');
-  const [cursor,       setCursor]       = useState<CursorPos>({ line: 1, col: 1, selLen: 0 });
-  const [running,      setRunning]      = useState(false);
-  const [activeTab,    setActiveTab]    = useState<TabKey>('console');
-  const [outWidth,     setOutWidth]     = useState(400);
-  const [stdinValue,   setStdinValue]   = useState('');
+  const [compiledJS, setCompiledJS] = useState('');
+  const [cursor, setCursor] = useState<CursorPos>({ line: 1, col: 1, selLen: 0 });
+  const [running, setRunning] = useState(false);
+  const [activeTab, setActiveTab] = useState<TabKey>('console');
+  const [outWidth, setOutWidth] = useState(400);
+  const [stdinValue, setStdinValue] = useState('');
 
   const editorRef = useRef<EditorHandle>(null);
 
@@ -36,24 +36,23 @@ export default function App() {
 
     // Local helpers that batch via functional setState to avoid stale closure issues.
     const addL = (type: ConsoleLine['type'], text = '') =>
-      setConsoleLines(prev => [
+      setConsoleLines((prev) => [
         ...prev,
         type === 'divider' ? { type: 'divider' } : { type, text },
       ]);
-    const addD = () => setConsoleLines(prev => [...prev, { type: 'divider' }]);
+    const addD = () => setConsoleLines((prev) => [...prev, { type: 'divider' }]);
 
     addL('sys', `▶ ${lang.toUpperCase()} · ${new Date().toLocaleTimeString()}`);
     addD();
 
     const code = editorRef.current?.getValue() ?? '';
-    const t0   = performance.now();
+    const t0 = performance.now();
 
     // Run diagnostics synchronously before execution.
     const diags = lang === 'ts' ? getTSDiagnostics(code) : getJSLint(code);
     setProblems(diags);
 
-    const addLine = (line: ConsoleLine) =>
-      setConsoleLines(prev => [...prev, line]);
+    const addLine = (line: ConsoleLine) => setConsoleLines((prev) => [...prev, line]);
 
     try {
       let jsCode = code;
@@ -72,15 +71,16 @@ export default function App() {
       }
 
       const result = execute(jsCode, addLine);
-      await result.catch((e: unknown) =>
-        addL('error', e instanceof Error ? e.message : String(e)),
-      );
+      await result.catch((e: unknown) => addL('error', e instanceof Error ? e.message : String(e)));
 
-      await new Promise<void>(r => setTimeout(r, 80));
+      await new Promise<void>((r) => setTimeout(r, 80));
     } catch (err) {
       const e = err instanceof Error ? err : new Error(String(err));
       addL('error', e.message);
-      e.stack?.split('\n').slice(1, 4).forEach(l => addL('error', '  ' + l.trim()));
+      e.stack
+        ?.split('\n')
+        .slice(1, 4)
+        .forEach((l) => addL('error', '  ' + l.trim()));
     }
 
     addD();
@@ -91,8 +91,14 @@ export default function App() {
   // ── global keyboard shortcuts ────────────────────────────
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
-      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); runCode(); }
-      if ((e.ctrlKey || e.metaKey) && e.key === 'k')     { e.preventDefault(); clearConsole(); }
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        e.preventDefault();
+        runCode();
+      }
+      if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+        e.preventDefault();
+        clearConsole();
+      }
     }
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);

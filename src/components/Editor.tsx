@@ -1,9 +1,4 @@
-import {
-  useEffect,
-  useRef,
-  useImperativeHandle,
-  forwardRef,
-} from 'react';
+import { useEffect, useRef, useImperativeHandle, forwardRef } from 'react';
 import {
   EditorView,
   keymap,
@@ -13,12 +8,7 @@ import {
   drawSelection,
 } from '@codemirror/view';
 import { EditorState, Compartment } from '@codemirror/state';
-import {
-  defaultKeymap,
-  historyKeymap,
-  history,
-  indentWithTab,
-} from '@codemirror/commands';
+import { defaultKeymap, historyKeymap, history, indentWithTab } from '@codemirror/commands';
 import {
   bracketMatching,
   indentOnInput,
@@ -46,25 +36,31 @@ interface EditorProps {
   onRun: () => void;
 }
 
-const langCompartment  = new Compartment();
+const langCompartment = new Compartment();
 const linterCompartment = new Compartment();
 
 const Editor = forwardRef<EditorHandle, EditorProps>(function Editor(
   { lang, onCursorChange, onProblemsChange, onRun },
-  ref,
+  ref
 ) {
-  const containerRef  = useRef<HTMLDivElement>(null);
-  const viewRef       = useRef<EditorView | null>(null);
-  const savedCode     = useRef<Record<Lang, string>>({ js: TPL.js, ts: TPL.ts });
-  const langRef       = useRef<Lang>(lang);
-  const onRunRef      = useRef(onRun);
-  const onCursorRef   = useRef(onCursorChange);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const viewRef = useRef<EditorView | null>(null);
+  const savedCode = useRef<Record<Lang, string>>({ js: TPL.js, ts: TPL.ts });
+  const langRef = useRef<Lang>(lang);
+  const onRunRef = useRef(onRun);
+  const onCursorRef = useRef(onCursorChange);
   const onProblemsRef = useRef(onProblemsChange);
 
   // Keep refs in sync so closures always see latest callbacks.
-  useEffect(() => { onRunRef.current = onRun; }, [onRun]);
-  useEffect(() => { onCursorRef.current = onCursorChange; }, [onCursorChange]);
-  useEffect(() => { onProblemsRef.current = onProblemsChange; }, [onProblemsChange]);
+  useEffect(() => {
+    onRunRef.current = onRun;
+  }, [onRun]);
+  useEffect(() => {
+    onCursorRef.current = onCursorChange;
+  }, [onCursorChange]);
+  useEffect(() => {
+    onProblemsRef.current = onProblemsChange;
+  }, [onProblemsChange]);
 
   useImperativeHandle(ref, () => ({
     getValue: () => viewRef.current?.state.doc.toString() ?? '',
@@ -75,7 +71,7 @@ const Editor = forwardRef<EditorHandle, EditorProps>(function Editor(
     if (!containerRef.current) return;
 
     const buildLinterExt = (l: Lang) =>
-      linter(view => getCM6Diagnostics(view, l), { delay: 500 });
+      linter((view) => getCM6Diagnostics(view, l), { delay: 500 });
 
     const view = new EditorView({
       state: EditorState.create({
@@ -97,17 +93,23 @@ const Editor = forwardRef<EditorHandle, EditorProps>(function Editor(
           linterCompartment.of(buildLinterExt(lang)),
           langCompartment.of(javascript({ typescript: lang === 'ts', jsx: false })),
           keymap.of([
-            { key: 'Mod-Enter', run: () => { onRunRef.current(); return true; } },
+            {
+              key: 'Mod-Enter',
+              run: () => {
+                onRunRef.current();
+                return true;
+              },
+            },
             indentWithTab,
             ...closeBracketsKeymap,
             ...defaultKeymap,
             ...historyKeymap,
             ...completionKeymap,
           ]),
-          EditorView.updateListener.of(update => {
+          EditorView.updateListener.of((update) => {
             if (update.selectionSet || update.docChanged) {
               const { state } = update;
-              const sel  = state.selection.main;
+              const sel = state.selection.main;
               const line = state.doc.lineAt(sel.head);
               onCursorRef.current({
                 line: line.number,
@@ -151,9 +153,7 @@ const Editor = forwardRef<EditorHandle, EditorProps>(function Editor(
     view.dispatch({
       effects: [
         langCompartment.reconfigure(javascript({ typescript: lang === 'ts', jsx: false })),
-        linterCompartment.reconfigure(
-          linter(v => getCM6Diagnostics(v, lang), { delay: 500 }),
-        ),
+        linterCompartment.reconfigure(linter((v) => getCM6Diagnostics(v, lang), { delay: 500 })),
       ],
       changes: {
         from: 0,
