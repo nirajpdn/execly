@@ -140,7 +140,7 @@ const SANDBOX_PARAM_NAMES = [
  */
 export function execute(jsCode: string, addLine: (line: ConsoleLine) => void): Promise<unknown> {
   const proxy = makeConsoleProxy(addLine);
-  const wrapped = `(async()=>{\n${jsCode}\n})()`;
+  const wrapped = `return (async()=>{\n${jsCode}\n})()`;
   // eslint-disable-next-line no-new-func
   const fn = new Function(...SANDBOX_PARAM_NAMES, wrapped);
   return fn(
