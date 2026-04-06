@@ -116,7 +116,6 @@ export default function App() {
         onLangChange={setLang}
         onLayoutChange={setLayoutDir}
         onRun={runCode}
-        onClear={clearConsole}
       />
       <div id="layout" className={layoutDir === 'tb' ? 'layout-tb' : ''}>
         <Editor
@@ -135,6 +134,7 @@ export default function App() {
           compiledJS={compiledJS}
           stdinValue={stdinValue}
           onStdinChange={setStdinValue}
+          onClear={clearConsole}
           style={layoutDir === 'lr' ? { width: outWidth } : { height: outHeight }}
         />
       </div>

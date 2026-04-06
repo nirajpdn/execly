@@ -8,6 +8,7 @@ import {
   CheckCircle,
   Command,
   CornerDownLeft,
+  X,
 } from './Icons';
 import { esc } from '../utils/format';
 import type { ConsoleLine, Problem } from '../types';
@@ -73,6 +74,7 @@ interface OutputPanelProps {
   compiledJS: string;
   stdinValue: string;
   onStdinChange: (val: string) => void;
+  onClear: () => void;
   style?: React.CSSProperties;
 }
 
@@ -90,6 +92,7 @@ export default function OutputPanel({
   compiledJS,
   stdinValue,
   onStdinChange,
+  onClear,
   style,
 }: OutputPanelProps) {
   return (
@@ -97,6 +100,12 @@ export default function OutputPanel({
       <div id="out-header">
         <span id="out-label">Console</span>
         <div className="otabs">
+          {consoleLines.length > 0 && (
+            <button id="clear-btn" onClick={onClear}>
+              <X size={12} />
+              Clear
+            </button>
+          )}
           {TABS.map((t) => (
             <div
               key={t.key}

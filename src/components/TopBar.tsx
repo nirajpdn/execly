@@ -1,4 +1,4 @@
-import { Play, X, Loader, Command, CornerDownLeft, LayoutLR, LayoutTB } from './Icons';
+import { Play, Loader, Command, CornerDownLeft, LayoutLR, LayoutTB } from './Icons';
 import type { Lang } from '../types';
 
 type LayoutDir = 'lr' | 'tb';
@@ -10,7 +10,6 @@ interface TopBarProps {
   onLangChange: (lang: Lang) => void;
   onLayoutChange: (dir: LayoutDir) => void;
   onRun: () => void;
-  onClear: () => void;
 }
 
 export default function TopBar({
@@ -20,7 +19,6 @@ export default function TopBar({
   onLangChange,
   onLayoutChange,
   onRun,
-  onClear,
 }: TopBarProps) {
   return (
     <div id="topbar">
@@ -64,11 +62,6 @@ export default function TopBar({
           <LayoutTB size={13} />
         </button>
       </div>
-
-      <button id="clear-btn" onClick={onClear}>
-        <X size={12} />
-        Clear
-      </button>
 
       <button id="run-btn" className={'m-' + lang} onClick={onRun} disabled={running}>
         {running ? (
