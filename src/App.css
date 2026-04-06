@@ -273,7 +273,7 @@ body {
 
 #cm-wrapper .cm-scroller::-webkit-scrollbar {
   width: 3px;
-  height: 3px;
+  height: 0;
 }
 #cm-wrapper .cm-scroller::-webkit-scrollbar-thumb {
   background: #555;
@@ -339,7 +339,7 @@ body {
 
 /* ── resizer ── */
 #resizer {
-  width: 4px;
+  width: 3px;
   background: var(--border);
   cursor: col-resize;
   flex-shrink: 0;
@@ -428,6 +428,7 @@ body {
 
 .out-panel::-webkit-scrollbar {
   width: 3px;
+  height: 0;
 }
 .out-panel::-webkit-scrollbar-thumb {
   background: #555;
