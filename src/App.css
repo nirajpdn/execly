@@ -26,6 +26,28 @@
   --teal: #2dd4bf;
   --ui: 'Outfit', system-ui, sans-serif;
   --mono: 'JetBrains Mono', Consolas, monospace;
+  --editor-bg: #000;
+}
+
+/* Solarized Light */
+[data-theme='light'] {
+  --bg: #f9f9f9;
+  --bg2: #ffffff;
+  --bg3: #eeeeee;
+  --bg4: #d8cfb4;
+  --border: #dddddd;
+  --border2: #bbbbbb;
+  --text: #586e75;
+  --text2: #839496;
+  --text3: #bbbbbb;
+  --js: #f7df1e;
+  --ts: #268bd2;
+  --green: #4ade80;
+  --red: #dc322f;
+  --orange: #cb4b16;
+  --blue: #268bd2;
+  --teal: #2aa198;
+  --editor-bg: #f9f9f9;
 }
 
 html,
@@ -118,7 +140,6 @@ body {
 
 /* run btn */
 #run-btn {
-  margin-left: auto;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -142,7 +163,7 @@ body {
 #run-btn:hover:not(:disabled) {
   filter: brightness(1.1);
   transform: translateY(-1px);
-  box-shadow: 0 4px 18px #0008;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.18);
 }
 #run-btn:disabled {
   opacity: 0.45;
@@ -151,11 +172,77 @@ body {
   filter: none;
 }
 
+/* ── theme toggle ── */
+#theme-toggle-wrap {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+}
+
+#theme-toggle {
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.toggle-track {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  border-radius: 12px;
+  background: var(--bg4);
+  border: 1px solid var(--border2);
+  display: flex;
+  align-items: center;
+  transition:
+    background 0.25s,
+    border-color 0.25s;
+}
+
+#theme-toggle:hover .toggle-track {
+  border-color: var(--text3);
+}
+
+[data-theme='light'] .toggle-track {
+  background: var(--bg);
+  border-color: var(--border);
+}
+
+.toggle-thumb {
+  position: absolute;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--bg2);
+  border: 1px solid var(--border2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text2);
+  transition:
+    transform 0.25s cubic-bezier(0.34, 1.4, 0.64, 1),
+    background 0.25s,
+    color 0.25s;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme='light'] .toggle-thumb {
+  transform: translateX(20px);
+  background: #fff;
+  border-color: var(--border);
+  color: var(--text2);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+}
+
 .kbd {
   font-size: 10px;
   font-family: var(--mono);
-  opacity: 0.55;
-  background: rgba(0, 0, 0, 0.25);
+  opacity: 0.5;
+  background: rgba(0, 0, 0, 0.18);
   padding: 2px 5px;
   border-radius: 3px;
   display: inline-flex;
@@ -207,10 +294,10 @@ body {
 }
 .layout-btn:hover {
   color: var(--text2);
-  background: var(--bg4);
+  background: var(--bg3);
 }
 .layout-btn.layout-active {
-  background: var(--bg4);
+  background: var(--bg3);
   color: var(--text);
   border: 1px solid var(--border2);
 }
@@ -305,16 +392,16 @@ body {
 }
 
 #cm-wrapper .cm-editor {
-  background: #000 !important;
+  background: var(--editor-bg) !important;
 }
 
 #cm-wrapper .cm-content,
 #cm-wrapper .cm-line {
-  background: #000 !important;
+  background: var(--editor-bg) !important;
 }
 
 #cm-wrapper .cm-gutters {
-  background: #000 !important;
+  background: var(--editor-bg) !important;
   border-right: 1px solid var(--border) !important;
   min-width: 52px;
 }
@@ -324,7 +411,7 @@ body {
   height: 0;
 }
 #cm-wrapper .cm-scroller::-webkit-scrollbar-thumb {
-  background: #555;
+  background: var(--border2);
   border-radius: 3px;
 }
 #cm-wrapper .cm-scroller::-webkit-scrollbar-track {
@@ -445,7 +532,7 @@ body {
   user-select: none;
 }
 .otab.on {
-  background: var(--bg4);
+  background: var(--bg3);
   color: var(--text);
   border-color: var(--border2);
 }
@@ -479,7 +566,7 @@ body {
   height: 0;
 }
 .out-panel::-webkit-scrollbar-thumb {
-  background: #555;
+  background: var(--border2);
   border-radius: 3px;
 }
 
@@ -586,11 +673,11 @@ body {
 }
 .prob.pe {
   border-left: 2px solid var(--red);
-  background: rgba(248, 113, 113, 0.07);
+  background: color-mix(in srgb, var(--red) 8%, transparent);
 }
 .prob.pw {
   border-left: 2px solid var(--orange);
-  background: rgba(251, 146, 60, 0.07);
+  background: color-mix(in srgb, var(--orange) 8%, transparent);
 }
 .prob-msg {
   color: var(--text);

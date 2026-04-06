@@ -1,14 +1,17 @@
-import { Play, Loader, Command, CornerDownLeft, LayoutLR, LayoutTB } from './Icons';
+import { Play, Loader, Command, CornerDownLeft, LayoutLR, LayoutTB, Sun, Moon } from './Icons';
 import type { Lang } from '../types';
 
 type LayoutDir = 'lr' | 'tb';
+type Theme = 'dark' | 'light';
 
 interface TopBarProps {
   lang: Lang;
   running: boolean;
   layoutDir: LayoutDir;
+  theme: Theme;
   onLangChange: (lang: Lang) => void;
   onLayoutChange: (dir: LayoutDir) => void;
+  onThemeToggle: () => void;
   onRun: () => void;
 }
 
@@ -16,17 +19,20 @@ export default function TopBar({
   lang,
   running,
   layoutDir,
+  theme,
   onLangChange,
   onLayoutChange,
+  onThemeToggle,
   onRun,
 }: TopBarProps) {
+  const isDark = theme === 'dark';
   return (
     <div id="topbar">
       <div id="logo">
-        <span className="ljs">JS</span>
-        <span className="lsep">/</span>
-        <span className="lts">TS</span>
-        <span className="logo-sub">Compiler</span>
+        <span className="ljs">
+          Exe<span className="lts">cly</span>
+        </span>
+        <span className="logo-sub">JS/TS Compiler</span>
       </div>
 
       <div id="lang-pill">
@@ -60,6 +66,19 @@ export default function TopBar({
           onClick={() => onLayoutChange('tb')}
         >
           <LayoutTB size={13} />
+        </button>
+      </div>
+
+      <div id="theme-toggle-wrap">
+        <button
+          id="theme-toggle"
+          onClick={onThemeToggle}
+          title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+          aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+        >
+          <span className="toggle-track">
+            <span className="toggle-thumb">{isDark ? <Moon size={11} /> : <Sun size={11} />}</span>
+          </span>
         </button>
       </div>
 

@@ -12,8 +12,10 @@ import type { Lang, Problem, ConsoleLine, CursorPos, EditorHandle } from './type
 
 type TabKey = 'console' | 'problems' | 'compiled';
 type LayoutDir = 'lr' | 'tb';
+type Theme = 'dark' | 'light';
 
 export default function App() {
+  const [theme, setTheme] = useState<Theme>('dark');
   const [lang, setLang] = useState<Lang>('js');
   const [problems, setProblems] = useState<Problem[]>([]);
   const [consoleLines, setConsoleLines] = useState<ConsoleLine[]>([]);
@@ -27,6 +29,12 @@ export default function App() {
   const [stdinValue, setStdinValue] = useState('');
 
   const editorRef = useRef<EditorHandle>(null);
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+  }, [theme]);
+
+  const toggleTheme = useCallback(() => setTheme((t) => (t === 'dark' ? 'light' : 'dark')), []);
 
   const clearConsole = useCallback(() => setConsoleLines([]), []);
 
@@ -113,8 +121,10 @@ export default function App() {
         lang={lang}
         running={running}
         layoutDir={layoutDir}
+        theme={theme}
         onLangChange={setLang}
         onLayoutChange={setLayoutDir}
+        onThemeToggle={toggleTheme}
         onRun={runCode}
       />
       <div id="layout" className={layoutDir === 'tb' ? 'layout-tb' : ''}>
