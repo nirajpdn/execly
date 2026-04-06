@@ -11,6 +11,7 @@ import './App.css';
 import type { Lang, Problem, ConsoleLine, CursorPos, EditorHandle } from './types';
 
 type TabKey = 'console' | 'problems' | 'compiled';
+type LayoutDir = 'lr' | 'tb';
 
 export default function App() {
   const [lang, setLang] = useState<Lang>('js');
@@ -21,6 +22,8 @@ export default function App() {
   const [running, setRunning] = useState(false);
   const [activeTab, setActiveTab] = useState<TabKey>('console');
   const [outWidth, setOutWidth] = useState(400);
+  const [outHeight, setOutHeight] = useState(300);
+  const [layoutDir, setLayoutDir] = useState<LayoutDir>('lr');
   const [stdinValue, setStdinValue] = useState('');
 
   const editorRef = useRef<EditorHandle>(null);
@@ -109,11 +112,13 @@ export default function App() {
       <TopBar
         lang={lang}
         running={running}
+        layoutDir={layoutDir}
         onLangChange={setLang}
+        onLayoutChange={setLayoutDir}
         onRun={runCode}
         onClear={clearConsole}
       />
-      <div id="layout">
+      <div id="layout" className={layoutDir === 'tb' ? 'layout-tb' : ''}>
         <Editor
           ref={editorRef}
           lang={lang}
@@ -121,7 +126,7 @@ export default function App() {
           onProblemsChange={setProblems}
           onRun={runCode}
         />
-        <Resizer onResize={setOutWidth} />
+        <Resizer dir={layoutDir} onResize={layoutDir === 'lr' ? setOutWidth : setOutHeight} />
         <OutputPanel
           activeTab={activeTab}
           onTabChange={setActiveTab}
@@ -130,7 +135,7 @@ export default function App() {
           compiledJS={compiledJS}
           stdinValue={stdinValue}
           onStdinChange={setStdinValue}
-          style={{ width: outWidth }}
+          style={layoutDir === 'lr' ? { width: outWidth } : { height: outHeight }}
         />
       </div>
       <StatusBar lang={lang} cursor={cursor} problems={problems} />

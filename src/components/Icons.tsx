@@ -128,6 +128,24 @@ export function CornerDownLeft(p: P) {
   );
 }
 
+export function LayoutLR(p: P) {
+  return (
+    <Svg {...p}>
+      <rect x="2" y="2" width="20" height="20" rx="2" />
+      <line x1="13" y1="2" x2="13" y2="22" />
+    </Svg>
+  );
+}
+
+export function LayoutTB(p: P) {
+  return (
+    <Svg {...p}>
+      <rect x="2" y="2" width="20" height="20" rx="2" />
+      <line x1="2" y1="14" x2="22" y2="14" />
+    </Svg>
+  );
+}
+
 export function Circle({ size = 8, ...p }: P) {
   return (
     <svg

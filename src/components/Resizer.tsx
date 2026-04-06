@@ -1,32 +1,54 @@
 import { useRef, useCallback } from 'react';
 
 interface ResizerProps {
-  onResize: (width: number) => void;
+  dir: 'lr' | 'tb';
+  onResize: (size: number) => void;
 }
 
-export default function Resizer({ onResize }: ResizerProps) {
+export default function Resizer({ dir, onResize }: ResizerProps) {
   const dragging = useRef(false);
-  const startX = useRef(0);
-  const startW = useRef(0);
+  const startPos = useRef(0);
+  const startSize = useRef(0);
 
   const onMouseDown = useCallback(
     (e: React.MouseEvent) => {
       dragging.current = true;
-      startX.current = e.clientX;
-      startW.current = (document.getElementById('out-side') as HTMLElement).offsetWidth;
-      (document.getElementById('resizer') as HTMLElement).classList.add('active');
-      document.body.style.cursor = 'col-resize';
+      const outEl = document.getElementById('out-side') as HTMLElement;
+      const resizerEl = document.getElementById('resizer') as HTMLElement;
+
+      if (dir === 'lr') {
+        startPos.current = e.clientX;
+        startSize.current = outEl.offsetWidth;
+        document.body.style.cursor = 'col-resize';
+      } else {
+        startPos.current = e.clientY;
+        startSize.current = outEl.offsetHeight;
+        document.body.style.cursor = 'row-resize';
+      }
+
+      resizerEl.classList.add('active');
       document.body.style.userSelect = 'none';
 
       function onMove(ev: MouseEvent) {
         if (!dragging.current) return;
-        const newW = Math.max(240, Math.min(700, startW.current + startX.current - ev.clientX));
-        onResize(newW);
+        if (dir === 'lr') {
+          const newW = Math.max(
+            240,
+            Math.min(700, startSize.current + startPos.current - ev.clientX)
+          );
+          onResize(newW);
+        } else {
+          const newH = Math.max(
+            120,
+            Math.min(600, startSize.current + startPos.current - ev.clientY)
+          );
+          onResize(newH);
+        }
       }
 
       function onUp() {
         dragging.current = false;
-        (document.getElementById('resizer') as HTMLElement).classList.remove('active');
+        resizerEl.classList.remove('active');
         document.body.style.cursor = '';
         document.body.style.userSelect = '';
         window.removeEventListener('mousemove', onMove);
@@ -36,7 +58,7 @@ export default function Resizer({ onResize }: ResizerProps) {
       window.addEventListener('mousemove', onMove);
       window.addEventListener('mouseup', onUp);
     },
-    [onResize]
+    [dir, onResize]
   );
 
   return <div id="resizer" onMouseDown={onMouseDown} />;

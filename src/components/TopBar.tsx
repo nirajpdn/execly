@@ -1,15 +1,27 @@
-import { Play, X, Loader, Command, CornerDownLeft } from './Icons';
+import { Play, X, Loader, Command, CornerDownLeft, LayoutLR, LayoutTB } from './Icons';
 import type { Lang } from '../types';
+
+type LayoutDir = 'lr' | 'tb';
 
 interface TopBarProps {
   lang: Lang;
   running: boolean;
+  layoutDir: LayoutDir;
   onLangChange: (lang: Lang) => void;
+  onLayoutChange: (dir: LayoutDir) => void;
   onRun: () => void;
   onClear: () => void;
 }
 
-export default function TopBar({ lang, running, onLangChange, onRun, onClear }: TopBarProps) {
+export default function TopBar({
+  lang,
+  running,
+  layoutDir,
+  onLangChange,
+  onLayoutChange,
+  onRun,
+  onClear,
+}: TopBarProps) {
   return (
     <div id="topbar">
       <div id="logo">
@@ -33,6 +45,23 @@ export default function TopBar({ lang, running, onLangChange, onRun, onClear }: 
           onClick={() => onLangChange('ts')}
         >
           TypeScript
+        </button>
+      </div>
+
+      <div id="layout-pill">
+        <button
+          className={'layout-btn' + (layoutDir === 'lr' ? ' layout-active' : '')}
+          title="Left / Right"
+          onClick={() => onLayoutChange('lr')}
+        >
+          <LayoutLR size={13} />
+        </button>
+        <button
+          className={'layout-btn' + (layoutDir === 'tb' ? ' layout-active' : '')}
+          title="Top / Bottom"
+          onClick={() => onLayoutChange('tb')}
+        >
+          <LayoutTB size={13} />
         </button>
       </div>
 
