@@ -1,4 +1,9 @@
-import { useEffect, useRef, useImperativeHandle, forwardRef } from 'react';
+import { useEffect, useRef, useImperativeHandle, forwardRef, useState, useCallback } from 'react';
+import * as prettier from 'prettier/standalone';
+import * as parserBabel from 'prettier/plugins/babel';
+import * as parserEstree from 'prettier/plugins/estree';
+import * as parserTypeScript from 'prettier/plugins/typescript';
+import { Sparkles } from './Icons';
 import {
   EditorView,
   keymap,
@@ -67,6 +72,35 @@ const Editor = forwardRef<EditorHandle, EditorProps>(function Editor(
   useImperativeHandle(ref, () => ({
     getValue: () => viewRef.current?.state.doc.toString() ?? '',
   }));
+
+  const [prettifying, setPrettifying] = useState(false);
+
+  const handlePrettify = useCallback(async () => {
+    const view = viewRef.current;
+    if (!view || prettifying) return;
+    setPrettifying(true);
+    try {
+      const code = view.state.doc.toString();
+      const formatted = await prettier.format(code, {
+        parser: lang === 'ts' ? 'typescript' : 'babel',
+        plugins: lang === 'ts' ? [parserTypeScript, parserEstree] : [parserBabel, parserEstree],
+        semi: true,
+        singleQuote: true,
+        trailingComma: 'es5',
+        printWidth: 80,
+        tabWidth: 2,
+      });
+      if (formatted !== code) {
+        view.dispatch({
+          changes: { from: 0, to: view.state.doc.length, insert: formatted },
+        });
+      }
+    } catch {
+      // leave code unchanged on parse error
+    } finally {
+      setPrettifying(false);
+    }
+  }, [lang, prettifying]);
 
   // Initialize editor once on mount.
   useEffect(() => {
@@ -189,6 +223,15 @@ const Editor = forwardRef<EditorHandle, EditorProps>(function Editor(
           <div className={'fdot fdot-' + lang} />
           <span>{lang === 'js' ? 'main.js' : 'main.ts'}</span>
         </div>
+        <button
+          className={'prettify-btn' + (prettifying ? ' prettifying' : '')}
+          onClick={handlePrettify}
+          disabled={prettifying}
+          title="Format code (Prettier)"
+        >
+          <Sparkles size={12} />
+          <span>{prettifying ? 'Formatting…' : 'Prettify'}</span>
+        </button>
       </div>
       <div id="cm-wrapper" ref={containerRef} />
     </div>

@@ -338,7 +338,8 @@ body {
   background: var(--bg2);
   border-bottom: 1px solid var(--border);
   display: flex;
-  align-items: flex-end;
+  justify-content: space-between;
+  align-items: center;
   padding: 0 12px;
   flex-shrink: 0;
 }
@@ -371,6 +372,33 @@ body {
 }
 .fdot-ts {
   background: var(--ts);
+}
+
+.prettify-btn {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text2);
+  font-family: var(--ui);
+  font-size: 11px;
+  cursor: pointer;
+  transition:
+    color 0.15s,
+    background 0.15s;
+  flex-shrink: 0;
+}
+.prettify-btn:hover:not(:disabled) {
+  background: var(--bg2);
+  color: var(--text);
+}
+.prettify-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
 }
 
 /* ── CodeMirror 6 overrides ── */

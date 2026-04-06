@@ -4,19 +4,22 @@ export const TPL: Record<Lang, string> = {
   js: `// JavaScript — runs natively in your browser (no server, no AI)
 // Ctrl/Cmd + Enter to run
 
-// ── 1. Basic console output ──────────────────────────
+// 1. Basic console output 
+console.log("1. Basic console output");
 console.log("Hello, World!");
 console.info("Info level message");
 console.warn("Warning: something looks off");
 
-// ── 2. Modern JS features ────────────────────────────
+// 2. Modern JS features
+console.log("2. Modern JS features");
 const { PI, sqrt } = Math;
 
 const nums = [3, 1, 4, 1, 5, 9, 2, 6, 5, 3];
 const unique = [...new Set(nums)].sort((a, b) => a - b);
 console.log("Sorted unique:", unique);
 
-// ── 3. Closures & memoization ────────────────────────
+// 3. Closures & memoization
+console.log("3. Closures & memoization");
 function memoize(fn) {
   const cache = new Map();
   return function(...args) {
@@ -32,7 +35,8 @@ const fib = memoize(n => n < 2 ? n : fib(n - 1) + fib(n - 2));
 const fibs = Array.from({ length: 11 }, (_, i) => fib(i));
 console.log("Fibonacci:", fibs);
 
-// ── 4. Classes ───────────────────────────────────────
+// 4. Classes
+console.log("4. Classes");
 class Vector {
   constructor(x, y) { this.x = x; this.y = y; }
   add(v)   { return new Vector(this.x + v.x, this.y + v.y); }
@@ -46,7 +50,8 @@ const v2 = new Vector(1, 2);
 console.log(String(v1), "mag =", v1.mag);
 console.log("v1 + v2 =", String(v1.add(v2)));
 
-// ── 5. Async / top-level await ───────────────────────
+// 5. Async / top-level await
+console.log("5. Async / top-level await")
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 async function loadUsers() {
@@ -61,11 +66,37 @@ async function loadUsers() {
 const users = await loadUsers();
 users.forEach(u => console.log(\`  [\${u.id}] \${u.name} — \${u.score}pts\`));
 
-// ── 6. Generators ────────────────────────────────────
+// 6. Generators
+console.log("6. Generators")
 function* range(start, end, step = 1) {
   for (let i = start; i < end; i += step) yield i;
 }
-console.log("Even 0-18:", [...range(0, 19, 2)]);`,
+console.log("Even 0-18:", [...range(0, 19, 2)]);
+
+// 7. Event loop & timers
+console.log("7. Event loop & timers")
+// Guess the output and run the code
+
+setTimeout(() => {
+  console.log("Set timeout 1");
+},0)
+console.log("Start");
+new Promise((resolve) => {
+  console.log("Promise 1");
+  resolve();
+}).then(() => {
+  console.log("Promise 1 then");
+})
+setTimeout(() => {
+  console.log("Set timeout 2");
+},0)
+new Promise((resolve)=> {
+  console.log("Promise 2");
+  resolve();
+}).then(()=>{
+  console.log("Promise 2 then");
+})
+console.log("End");`,
 
   ts: `// TypeScript — compiled by the official tsc in your browser
 // Ctrl/Cmd + Enter to run
