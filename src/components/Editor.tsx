@@ -31,6 +31,7 @@ import type { Lang, EditorHandle, CursorPos, Problem } from '../types';
 
 interface EditorProps {
   lang: Lang;
+  theme: 'dark' | 'light';
   onCursorChange: (cursor: CursorPos) => void;
   onProblemsChange: (problems: Problem[]) => void;
   onRun: () => void;
@@ -38,9 +39,10 @@ interface EditorProps {
 
 const langCompartment = new Compartment();
 const linterCompartment = new Compartment();
+const themeCompartment = new Compartment();
 
 const Editor = forwardRef<EditorHandle, EditorProps>(function Editor(
-  { lang, onCursorChange, onProblemsChange, onRun },
+  { lang, theme, onCursorChange, onProblemsChange, onRun },
   ref
 ) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -77,7 +79,7 @@ const Editor = forwardRef<EditorHandle, EditorProps>(function Editor(
       state: EditorState.create({
         doc: savedCode.current[lang],
         extensions: [
-          oneDark,
+          themeCompartment.of(theme === 'dark' ? oneDark : []),
           lineNumbers(),
           highlightActiveLine(),
           highlightActiveLineGutter(),
@@ -163,6 +165,13 @@ const Editor = forwardRef<EditorHandle, EditorProps>(function Editor(
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lang]);
+
+  // Reconfigure theme when theme prop changes.
+  useEffect(() => {
+    viewRef.current?.dispatch({
+      effects: themeCompartment.reconfigure(theme === 'dark' ? oneDark : []),
+    });
+  }, [theme]);
 
   return (
     <div id="ed-side">

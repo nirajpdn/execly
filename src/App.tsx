@@ -131,6 +131,7 @@ export default function App() {
         <Editor
           ref={editorRef}
           lang={lang}
+          theme={theme}
           onCursorChange={setCursor}
           onProblemsChange={setProblems}
           onRun={runCode}
