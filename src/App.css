@@ -250,10 +250,31 @@ body {
   overflow: auto;
 }
 
+#cm-wrapper .cm-editor {
+  background: #000 !important;
+}
+
+#cm-wrapper .cm-content,
+#cm-wrapper .cm-line {
+  background: #000 !important;
+}
+
 #cm-wrapper .cm-gutters {
-  background: var(--bg) !important;
+  background: #000 !important;
   border-right: 1px solid var(--border) !important;
   min-width: 52px;
+}
+
+#cm-wrapper .cm-scroller::-webkit-scrollbar {
+  width: 3px;
+  height: 3px;
+}
+#cm-wrapper .cm-scroller::-webkit-scrollbar-thumb {
+  background: #555;
+  border-radius: 3px;
+}
+#cm-wrapper .cm-scroller::-webkit-scrollbar-track {
+  background: transparent;
 }
 
 #cm-wrapper .cm-lineNumbers .cm-gutterElement {
@@ -394,10 +415,10 @@ body {
 }
 
 .out-panel::-webkit-scrollbar {
-  width: 5px;
+  width: 3px;
 }
 .out-panel::-webkit-scrollbar-thumb {
-  background: #333;
+  background: #555;
   border-radius: 3px;
 }
 
